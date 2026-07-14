@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#100d0c" />
+    <title>Facility 13: Breach Protocol</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main id="game-shell" aria-label="Facility 13 rail shooter">
+      <div id="viewport">
+        <canvas id="game-canvas"></canvas>
+        <div id="screen-fx" aria-hidden="true"></div>
+        <div id="damage-vignette" aria-hidden="true"></div>
+        <div id="muzzle-flash" aria-hidden="true"></div>
+        <div id="cover-shutter" aria-hidden="true"><i></i><b></b></div>
+        <div id="stage-card" aria-live="polite">
+          <span id="stage-kicker">SECTOR 01</span>
+          <strong id="stage-title">SURFACE BREACH</strong>
+        </div>
+        <div id="callout" aria-live="assertive"></div>
+        <div id="crosshair" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><b></b>
+        </div>
+
+        <section id="hud" class="hidden" aria-label="Mission status">
+          <div class="hud-top">
+            <div class="hud-block health-block">
+              <span>VITALS</span>
+              <div class="meter"><i id="health-fill"></i></div>
+              <strong id="health-value">100</strong>
+            </div>
+            <div class="hud-score">
+              <span>SCORE</span>
+              <strong id="score-value">0000000</strong>
+              <em id="combo-value">CHAIN x1.0</em>
+            </div>
+            <div class="hud-block ammo-block">
+              <span>MAG</span>
+              <strong><b id="ammo-value">8</b><small>/08</small></strong>
+              <div id="reload-meter"><i></i></div>
+            </div>
+          </div>
+          <div id="boss-panel" class="hidden">
+            <span id="boss-name">THE IRON HIEROPHANT</span>
+            <div class="boss-meter"><i id="boss-fill"></i></div>
+          </div>
+          <div class="hud-bottom">
+            <span id="objective">REACH THE CHECKPOINT</span>
+            <div class="progress-track"><i id="progress-fill"></i><b id="progress-marker"></b></div>
+            <span id="progress-value">00%</span>
+          </div>
+          <div id="cover-hint" class="hidden"><b>RMB</b> COVER + RELOAD</div>
+          <button id="pause-button" class="icon-button" type="button" aria-label="Pause game">Ⅱ</button>
+          <button id="mute-button" class="icon-button" type="button" aria-label="Mute audio">♪</button>
+        </section>
+
+        <section id="title-screen" class="overlay visible">
+          <div class="title-lockup">
+            <span class="eyebrow">BLACKSITE INCIDENT // 2097</span>
+            <h1>FACILITY <b>13</b></h1>
+            <p class="subtitle">BREACH PROTOCOL</p>
+          </div>
+          <p class="briefing">Descend through an abandoned research complex. Purge the biomechanical infestation. Protect surviving personnel.</p>
+          <div class="controls-card">
+            <span><b>MOVE</b> MOUSE</span>
+            <span><b>FIRE</b> LEFT CLICK</span>
+            <span><b>COVER + RELOAD</b> RIGHT CLICK</span>
+            <span><b>RELOAD ONLY</b> MIDDLE CLICK</span>
+          </div>
+          <p class="select-label">SELECT THREAT LEVEL</p>
+          <div class="difficulty-row">
+            <button data-difficulty="recruit" type="button"><b>RECRUIT</b><small>FORGIVING AIM</small></button>
+            <button data-difficulty="operative" class="selected" type="button"><b>OPERATIVE</b><small>ARCADE STANDARD</small></button>
+            <button data-difficulty="nightmare" type="button"><b>NIGHTMARE</b><small>NO MERCY</small></button>
+          </div>
+          <button id="start-button" class="primary-button" type="button">INITIATE DESCENT</button>
+          <p class="title-note">Original game and characters. No copyrighted shooter assets are used.</p>
+        </section>
+
+        <section id="pause-screen" class="overlay compact">
+          <span class="eyebrow">SYSTEM HOLD</span>
+          <h2>PAUSED</h2>
+          <button id="resume-button" class="primary-button" type="button">RESUME MISSION</button>
+          <button id="restart-pause-button" class="secondary-button" type="button">RESTART</button>
+        </section>
+
+        <section id="end-screen" class="overlay compact">
+          <span id="end-kicker" class="eyebrow">MISSION TERMINATED</span>
+          <h2 id="end-title">SIGNAL LOST</h2>
+          <p id="end-message">The facility remains compromised.</p>
+          <div id="mission-grade">D</div>
+          <dl class="results-grid">
+            <div><dt>SCORE</dt><dd id="result-score">0</dd></div>
+            <div><dt>ACCURACY</dt><dd id="result-accuracy">0%</dd></div>
+            <div><dt>HEADSHOTS</dt><dd id="result-headshots">0</dd></div>
+            <div><dt>MAX CHAIN</dt><dd id="result-combo">x1.0</dd></div>
+            <div><dt>CIVILIANS</dt><dd id="result-civilians">0/0</dd></div>
+            <div><dt>TIME BONUS</dt><dd id="result-time">0</dd></div>
+          </dl>
+          <button id="restart-button" class="primary-button" type="button">RUN AGAIN</button>
+          <button id="title-button" class="secondary-button" type="button">TITLE SCREEN</button>
+        </section>
+
+        <div id="loading-screen" class="overlay visible">
+          <span class="eyebrow">BOOTING COMBAT OPTICS</span>
+          <div class="loading-bar"><i></i></div>
+          <p id="loading-status">CALIBRATING...</p>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
